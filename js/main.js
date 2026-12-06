@@ -2,6 +2,32 @@
 // services come from js/data.js
 
 const serviceGrid = document.querySelector("#serviceGrid");
+const savedCount = document.querySelector("#savedCount");
+const themeToggle = document.querySelector("#themeToggle");
+
+const SAVED_KEY = "vera-saved";
+const THEME_KEY = "vera-theme";
+
+// reads a value from localStorage, falls back if storage is blocked
+function readStorage(key, fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value === null ? fallback : JSON.parse(value);
+  } catch (error) {
+    return fallback;
+  }
+}
+
+// saves a value to localStorage when it is available
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    // storage not available, the page still works without it
+  }
+}
+
+let savedIds = readStorage(SAVED_KEY, []);
 
 // turns a number like 2400 into "$2,400"
 function formatPrice(amount) {
@@ -31,7 +57,7 @@ function createCard(service) {
               Details<span class="visually-hidden"> about ${service.title}</span>
             </a>
             <button type="button" class="btn-outline theme-primary btn-sm save-btn" data-id="${service.id}" aria-pressed="false">
-              Save<span class="visually-hidden"> ${service.title}</span>
+              <span class="save-label">Save</span><span class="visually-hidden"> ${service.title}</span>
             </button>
           </div>
         </div>
@@ -43,8 +69,75 @@ function createCard(service) {
 // puts the cards on the page
 function renderServices(list) {
   serviceGrid.innerHTML = list.map(createCard).join("");
+  updateSaveButtons();
+}
+
+// updates the navbar badge with the number of saved services
+function updateSavedCount() {
+  if (savedCount) {
+    savedCount.textContent = savedIds.length;
+  }
+}
+
+// gives every save button the right text and style
+function updateSaveButtons() {
+  const buttons = document.querySelectorAll(".save-btn");
+
+  buttons.forEach(function (button) {
+    const isSaved = savedIds.includes(Number(button.dataset.id));
+    button.setAttribute("aria-pressed", isSaved);
+    button.classList.toggle("is-saved", isSaved);
+    button.querySelector(".save-label").textContent = isSaved ? "Saved" : "Save";
+  });
+}
+
+// adds or removes one service from the saved list
+function toggleSaved(id) {
+  if (savedIds.includes(id)) {
+    savedIds = savedIds.filter(function (savedId) {
+      return savedId !== id;
+    });
+  } else {
+    savedIds.push(id);
+  }
+
+  writeStorage(SAVED_KEY, savedIds);
+  updateSaveButtons();
+  updateSavedCount();
+}
+
+// switches between light and dark mode
+function setTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.setAttribute("data-bs-theme", theme);
+
+  if (themeToggle) {
+    themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+    themeToggle.setAttribute("aria-pressed", isDark);
+  }
 }
 
 if (serviceGrid) {
   renderServices(services);
+
+  // one listener on the grid handles every save button
+  serviceGrid.addEventListener("click", function (event) {
+    const button = event.target.closest(".save-btn");
+
+    if (button) {
+      toggleSaved(Number(button.dataset.id));
+    }
+  });
 }
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", function () {
+    const current = document.documentElement.getAttribute("data-bs-theme");
+    const next = current === "dark" ? "light" : "dark";
+    setTheme(next);
+    writeStorage(THEME_KEY, next);
+  });
+}
+
+setTheme(readStorage(THEME_KEY, "light"));
+updateSavedCount();

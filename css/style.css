@@ -407,6 +407,14 @@ img {
   font-weight: 400;
 }
 
+.save-btn.is-saved {
+  --bs-btn-bg: var(--vera-peach);
+  --bs-btn-border-color: var(--vera-peach);
+  --bs-btn-color: var(--vera-on-accent);
+  --bs-btn-hover-bg: var(--vera-peach);
+  --bs-btn-hover-color: var(--vera-on-accent);
+}
+
 /* own Flexbox row for the card buttons */
 .service-actions {
   display: flex;
@@ -459,10 +467,6 @@ img {
 /* ---------- small screens ---------- */
 
 @media (max-width: 767px) {
-  .theme-toggle-text {
-    display: none;
-  }
-
   .hero-carousel {
     padding: var(--space-md) var(--space-sm);
   }
