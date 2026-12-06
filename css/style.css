@@ -309,6 +309,111 @@ img {
   font-size: clamp(1.8rem, 4vw, 2.4rem);
 }
 
+/* ---------- service cards ---------- */
+
+.accent-strategy {
+  background-color: var(--vera-blush);
+}
+
+.accent-identity {
+  background-color: var(--vera-lavender);
+}
+
+.accent-campaign {
+  background-color: var(--vera-peach);
+}
+
+.accent-digital {
+  background-color: var(--vera-lime);
+}
+
+.service-card {
+  overflow: hidden;
+  border: 1px solid var(--vera-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--vera-surface);
+}
+
+.service-visual {
+  position: relative;
+  margin: 0.75rem 0.75rem 0;
+  padding: 0.75rem 0.75rem 2.75rem;
+  border-radius: var(--radius-md);
+  color: var(--vera-on-accent);
+}
+
+.service-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.service-number {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.service-tagline {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0.9rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.service-body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-sm) 1.25rem 1.25rem;
+}
+
+.service-category {
+  margin-bottom: 0.25rem;
+  color: var(--vera-olive);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.service-title {
+  margin-bottom: var(--space-xs);
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.service-text {
+  color: var(--vera-muted);
+  font-size: 0.9rem;
+}
+
+.service-price {
+  margin-top: auto;
+  font-weight: 700;
+}
+
+.service-price span {
+  color: var(--vera-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* own Flexbox row for the card buttons */
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
 /* ---------- footer (own Flexbox layout) ---------- */
 
 .site-footer {
