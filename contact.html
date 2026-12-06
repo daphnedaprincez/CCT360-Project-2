@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact VERA Communications about a new brand, campaign or website project.">
+  <title>Contact | VERA Communications</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar md:navbar-expand" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand brand" href="index.html" aria-label="VERA Communications home">
+          <span class="brand-name">VERA<span class="brand-dot">.</span></span>
+          <span class="brand-tag">Communications</span>
+        </a>
+
+        <dialog class="drawer drawer-end" id="siteMenu" aria-labelledby="siteMenuTitle">
+          <div class="drawer-header">
+            <p class="drawer-title" id="siteMenuTitle">Menu</p>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="nav navbar-nav mx-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="detail.html">Case Study</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="contact.html">Contact</a>
+              </li>
+            </ul>
+          </div>
+        </dialog>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-outline theme-primary btn-sm theme-toggle" id="themeToggle" aria-pressed="false">
+            Dark mode
+          </button>
+          <a class="btn-outline theme-primary btn-sm saved-link" href="contact.html">
+            Saved <span class="badge theme-primary" id="savedCount" aria-live="polite">0</span>
+          </a>
+        </div>
+
+        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container contact-page">
+    <div class="row g-9">
+      <section class="lg:col-5" aria-labelledby="contact-title">
+        <p class="eyebrow">Contact</p>
+        <h1 id="contact-title">Let's create something meaningful.</h1>
+        <p class="contact-lead">
+          Tell us about your brand and what you need. A real person from the studio
+          replies within two business days.
+        </p>
+
+        <ul class="contact-info list-unstyled">
+          <li><span class="info-dot accent-lavender" aria-hidden="true"></span> hello@vera.studio</li>
+          <li><span class="info-dot accent-peach" aria-hidden="true"></span> Toronto, Ontario · working worldwide</li>
+          <li><span class="info-dot accent-lime" aria-hidden="true"></span> Replies within 2 business days</li>
+        </ul>
+
+        <div class="saved-box accent-blush">
+          <h2 class="saved-title">Your saved services (<span id="savedTotal">0</span>)</h2>
+          <ul class="saved-list list-unstyled" id="savedList"></ul>
+        </div>
+      </section>
+
+      <section class="lg:col-7" aria-labelledby="form-title">
+        <div class="form-card">
+          <div class="form-top">
+            <h2 id="form-title">Send an enquiry</h2>
+            <p class="form-note">* Required</p>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="row g-5">
+              <div class="col-12 sm:col-6">
+                <div class="form-field">
+                  <label for="firstName" class="form-label">First name *</label>
+                  <input type="text" class="form-control" id="firstName" name="firstName" autocomplete="given-name" required>
+                </div>
+              </div>
+              <div class="col-12 sm:col-6">
+                <div class="form-field">
+                  <label for="lastName" class="form-label">Last name *</label>
+                  <input type="text" class="form-control" id="lastName" name="lastName" autocomplete="family-name" required>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-field">
+                  <label for="email" class="form-label">Email address *</label>
+                  <input type="email" class="form-control" id="email" name="email" autocomplete="email" aria-describedby="emailHelp" required>
+                  <div class="form-text" id="emailHelp">We'll only use this to reply to you.</div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-field">
+                  <label for="topic" class="form-label">Topic *</label>
+                  <select class="form-control" id="topic" name="topic" required>
+                    <option value="">Choose a topic</option>
+                    <option>Brand strategy</option>
+                    <option>Visual identity</option>
+                    <option>Campaign</option>
+                    <option>Website / UI-UX</option>
+                    <option>Something else</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-field">
+                  <label for="message" class="form-label">Message *</label>
+                  <textarea class="form-control" id="message" name="message" rows="5" minlength="20" maxlength="500" aria-describedby="messageHelp charCount" required></textarea>
+                  <div class="counter-row">
+                    <span class="form-text" id="messageHelp">Minimum 20 characters.</span>
+                    <span class="form-text" id="charCount" aria-live="polite">0 / 500</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-field consent-field">
+                  <input type="checkbox" class="check" id="consent" name="consent" required>
+                  <label for="consent">I agree to VERA contacting me about this enquiry. *</label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <button type="submit" class="btn-solid theme-primary">Send message</button>
+              </div>
+            </div>
+          </form>
+
+          <p class="form-message" id="formMessage" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Let's create something meaningful.</p>
+        <p class="footer-small">&copy; 2026 VERA Communications. A CCT360 student concept.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="detail.html">Case Study</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

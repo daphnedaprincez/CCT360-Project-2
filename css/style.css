@@ -620,6 +620,127 @@ img {
   text-transform: uppercase;
 }
 
+/* ---------- contact page ---------- */
+
+.contact-page {
+  padding-block: var(--space-xl);
+}
+
+.contact-page h1 {
+  margin-bottom: var(--space-md);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+}
+
+.contact-lead {
+  margin-bottom: var(--space-md);
+  color: var(--vera-muted);
+  font-size: 1.1rem;
+}
+
+.contact-info li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.info-dot {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+.saved-box {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  color: var(--vera-on-accent);
+}
+
+.saved-title {
+  margin-bottom: var(--space-sm);
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.saved-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+  padding: 0.75rem var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  font-weight: 700;
+}
+
+.saved-list li span {
+  color: #62665c;
+  font-weight: 400;
+}
+
+.saved-list .saved-empty {
+  display: block;
+  font-weight: 400;
+}
+
+.form-card {
+  padding: var(--space-lg) var(--space-md);
+  border: 1px solid var(--vera-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--vera-surface);
+}
+
+.form-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.form-top h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.form-note {
+  margin: 0;
+  color: var(--vera-muted);
+  font-size: 0.85rem;
+}
+
+.form-label {
+  font-weight: 700;
+}
+
+.counter-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.consent-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-message {
+  margin: var(--space-sm) 0 0;
+  font-weight: 700;
+}
+
+.form-message.is-error {
+  color: light-dark(#a3261f, #ff9b8f);
+}
+
+.form-message.is-success {
+  color: var(--vera-olive);
+}
+
 /* ---------- footer (own Flexbox layout) ---------- */
 
 .site-footer {
