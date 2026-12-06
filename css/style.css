@@ -11,6 +11,7 @@
   --vera-muted: light-dark(#62665c, #b8bbb0);
   --vera-border: light-dark(#dedfd5, #3a3d35);
   --vera-olive: light-dark(#526d1d, #b9d46f);
+  --vera-control-border: light-dark(#868a7e, #80847a);
 
   /* pastel accents stay the same in both modes */
   --vera-blush: #f7e5ec;
@@ -716,6 +717,11 @@ img {
   font-weight: 700;
 }
 
+.form-control,
+.check {
+  border-color: var(--vera-control-border);
+}
+
 .counter-row {
   display: flex;
   justify-content: space-between;
@@ -786,6 +792,30 @@ img {
 /* ---------- small screens ---------- */
 
 @media (max-width: 767px) {
+  .site-header .navbar > .container {
+    flex-wrap: nowrap;
+  }
+
+  .brand-name {
+    font-size: 1.5rem;
+  }
+
+  .brand-tag {
+    font-size: 0.5rem;
+  }
+
+  .nav-actions {
+    gap: 0.375rem;
+  }
+
+  .nav-actions .btn-sm {
+    padding-inline: 0.5rem;
+  }
+
+  .navbar-toggler {
+    margin-left: 0.25rem;
+  }
+
   .hero-carousel {
     padding: var(--space-md) var(--space-sm);
   }
