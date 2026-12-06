@@ -4,6 +4,7 @@
 const serviceGrid = document.querySelector("#serviceGrid");
 const savedCount = document.querySelector("#savedCount");
 const themeToggle = document.querySelector("#themeToggle");
+const readMoreBtn = document.querySelector("#readMoreBtn");
 
 const SAVED_KEY = "vera-saved";
 const THEME_KEY = "vera-theme";
@@ -152,6 +153,20 @@ if (serviceGrid) {
       filterServices(button.dataset.filter);
     });
   });
+}
+
+// shows or hides the extra overview text on the detail page
+function toggleReadMore() {
+  const moreText = document.querySelector("#overviewMore");
+  const isOpen = readMoreBtn.getAttribute("aria-expanded") === "true";
+
+  moreText.hidden = isOpen;
+  readMoreBtn.setAttribute("aria-expanded", !isOpen);
+  readMoreBtn.textContent = isOpen ? "Read more" : "Show less";
+}
+
+if (readMoreBtn) {
+  readMoreBtn.addEventListener("click", toggleReadMore);
 }
 
 if (themeToggle) {
