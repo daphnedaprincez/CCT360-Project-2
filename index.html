@@ -153,7 +153,17 @@
           <h2 id="services-title">Services built around your next chapter.</h2>
           <p class="section-text">Strategy, identity, campaigns and digital. Prices are starting rates in CAD.</p>
         </div>
+
+        <div class="filter-group" role="group" aria-label="Filter services by category">
+          <button type="button" class="btn-outline theme-primary btn-sm filter-btn" data-filter="All" aria-pressed="true">All</button>
+          <button type="button" class="btn-outline theme-primary btn-sm filter-btn" data-filter="Strategy" aria-pressed="false">Strategy</button>
+          <button type="button" class="btn-outline theme-primary btn-sm filter-btn" data-filter="Identity" aria-pressed="false">Identity</button>
+          <button type="button" class="btn-outline theme-primary btn-sm filter-btn" data-filter="Campaign" aria-pressed="false">Campaign</button>
+          <button type="button" class="btn-outline theme-primary btn-sm filter-btn" data-filter="Digital" aria-pressed="false">Digital</button>
+        </div>
       </div>
+
+      <p class="visually-hidden" id="filterStatus" aria-live="polite"></p>
 
       <div class="row g-6" id="serviceGrid">
         <!-- service cards go here -->

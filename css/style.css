@@ -309,6 +309,21 @@ img {
   font-size: clamp(1.8rem, 4vw, 2.4rem);
 }
 
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.filter-btn {
+  border-radius: var(--radius-pill);
+}
+
+.filter-btn[aria-pressed="true"] {
+  --bs-btn-bg: var(--vera-ink);
+  --bs-btn-color: var(--vera-bg);
+}
+
 /* ---------- service cards ---------- */
 
 .accent-strategy {

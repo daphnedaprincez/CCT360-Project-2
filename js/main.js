@@ -106,6 +106,24 @@ function toggleSaved(id) {
   updateSavedCount();
 }
 
+// shows only the services in the chosen category
+function filterServices(category) {
+  const list = category === "All"
+    ? services
+    : services.filter(function (service) {
+      return service.category === category;
+    });
+
+  renderServices(list);
+
+  document.querySelectorAll(".filter-btn").forEach(function (button) {
+    button.setAttribute("aria-pressed", button.dataset.filter === category);
+  });
+
+  const status = document.querySelector("#filterStatus");
+  status.textContent = "Showing " + list.length + " services";
+}
+
 // switches between light and dark mode
 function setTheme(theme) {
   const isDark = theme === "dark";
@@ -127,6 +145,12 @@ if (serviceGrid) {
     if (button) {
       toggleSaved(Number(button.dataset.id));
     }
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(function (button) {
+    button.addEventListener("click", function () {
+      filterServices(button.dataset.filter);
+    });
   });
 }
 
