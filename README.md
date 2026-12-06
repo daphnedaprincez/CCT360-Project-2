@@ -5,6 +5,8 @@ CCT360 Project 2, Option A: Extend Project 1.
 VERA Communications is a creative studio site I made in Project 1. In this project I rebuilt it with
 Bootstrap 6 and made it interactive with JavaScript. There is no backend, everything runs in the browser.
 
+**Live site:** https://daphnedaprincez.github.io/CCT360-Project-2/
+
 ## Pages
 
 - `index.html` – hub page with a hero carousel and 8 service cards rendered from `js/data.js`
