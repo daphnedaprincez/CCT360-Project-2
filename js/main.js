@@ -5,6 +5,10 @@ const serviceGrid = document.querySelector("#serviceGrid");
 const savedCount = document.querySelector("#savedCount");
 const themeToggle = document.querySelector("#themeToggle");
 const readMoreBtn = document.querySelector("#readMoreBtn");
+const contactForm = document.querySelector("#contactForm");
+const messageInput = document.querySelector("#message");
+const charCount = document.querySelector("#charCount");
+const savedList = document.querySelector("#savedList");
 
 const SAVED_KEY = "vera-saved";
 const THEME_KEY = "vera-theme";
@@ -167,6 +171,59 @@ function toggleReadMore() {
 
 if (readMoreBtn) {
   readMoreBtn.addEventListener("click", toggleReadMore);
+}
+
+// updates the live character counter under the message box
+function updateCharCount() {
+  const max = messageInput.getAttribute("maxlength");
+  charCount.textContent = messageInput.value.length + " / " + max;
+}
+
+// lists the saved services on the contact page
+function renderSavedList() {
+  const savedServices = services.filter(function (service) {
+    return savedIds.includes(service.id);
+  });
+
+  document.querySelector("#savedTotal").textContent = savedServices.length;
+
+  if (savedServices.length === 0) {
+    savedList.innerHTML = '<li class="saved-empty">No saved services yet. Use the Save button on the home page.</li>';
+    return;
+  }
+
+  savedList.innerHTML = savedServices.map(function (service) {
+    return `<li>${service.title} <span>From ${formatPrice(service.price)}</span></li>`;
+  }).join("");
+}
+
+// checks the form and shows a message instead of sending it anywhere
+function handleSubmit(event) {
+  event.preventDefault();
+  const formMessage = document.querySelector("#formMessage");
+
+  if (!contactForm.checkValidity()) {
+    const firstInvalid = contactForm.querySelector(":invalid");
+    formMessage.textContent = "Please fill in every required field before sending.";
+    formMessage.className = "form-message is-error";
+    firstInvalid.focus();
+    return;
+  }
+
+  const firstName = document.querySelector("#firstName").value.trim();
+  formMessage.textContent = "Thanks, " + firstName + "! Your message is on its way. We'll reply within two business days.";
+  formMessage.className = "form-message is-success";
+  contactForm.reset();
+  updateCharCount();
+}
+
+if (contactForm) {
+  messageInput.addEventListener("input", updateCharCount);
+  contactForm.addEventListener("submit", handleSubmit);
+}
+
+if (savedList) {
+  renderSavedList();
 }
 
 if (themeToggle) {
